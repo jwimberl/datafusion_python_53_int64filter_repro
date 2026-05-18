@@ -9,7 +9,6 @@ crate-type = ["cdylib"]
 
 [dependencies]
 repro_provider = { path = "../repro_provider" }
-datafusion-common = "53.0.0"
-datafusion-ffi = "53.0.0"
-datafusion-python-util = "53.0.0"
-pyo3 = { version = "0.28", features = ["extension-module"] }
+datafusion-common = "52.5.0"
+datafusion-ffi = "52.5.0"
+pyo3 = { version = "0.26", features = ["extension-module"] }

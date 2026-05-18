@@ -1,6 +1,6 @@
-# datafusion-python 53 issue reproduction
+# datafusion-python 52 success reproduction
 
-A custom table-provider written in Rust and then expoed via python is working with
+A custom table-provider written in Rust and then exposed via python is working with
 datafusion and datafusion-python version 52, but after the upgrade to 53 is getting
 an error where a filter involving a literal 64-bit integer is appearing to get a
 type mismatch across the FFI layer leading to an error like
@@ -10,6 +10,8 @@ assertion `left == right` failed: Simplified expression should have the same dat
   left: Null
  right: Int64
 ```
+
+Note: this branch of the repository demonstrates the functional datafusion 52 implementation.
 
 ## Dummy dataset description
 
@@ -57,11 +59,11 @@ Creating new table dummy_table
 test tests::test_i64_filter ... ok
 ```
 
-## Running the unsuccesful Python equivalent
+## Running the succesful Python equivalent
 
 The python repro script first runs a successful query that queries the table with a simple limit,
 and then runs the repro query, which involves pushing the `WHERE a < 5` across
-the FFI layer:
+the FFI layer, but works in this branch using datafusion 52:
 ```
 cd py_repro_provider
 uv venv
@@ -70,16 +72,16 @@ maturin develop
 python repro.py
 ```
 
-This will output something like this, followed by backtrace info:
+This should have the following output:
 ```
 Successful query:
    a   b
 0  0  42
-Unsuccesful query:
-
-thread '<unnamed>' panicked at /home/jwimberley/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/datafusion-physical-expr-53.1.0/src/simplifier/mod.rs:76:17:
-assertion `left == right` failed: Simplified expression should have the same data type as the original
-  left: Null
- right: Int64
-note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+Also successful query:
+   a   b
+0  0  42
+1  1  42
+2  2  42
+3  3  42
+4  4  42
 ```

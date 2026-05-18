@@ -1,5 +1,5 @@
+use datafusion_ffi::proto::logical_extension_codec::FFI_LogicalExtensionCodec;
 use datafusion_ffi::table_provider::FFI_TableProvider;
-use datafusion_python_util::ffi_logical_codec_from_pycapsule;
 use pyo3::prelude::*;
 use pyo3::types::PyCapsule;
 use repro_provider::ReproProvider;
@@ -7,8 +7,24 @@ use std::ffi::CString;
 use std::path::Path;
 use std::sync::Arc;
 
+pub(crate) fn ffi_logical_codec_from_pycapsule(
+    obj: Bound<PyAny>,
+) -> PyResult<FFI_LogicalExtensionCodec> {
+    let attr_name = "__datafusion_logical_extension_codec__";
+    let capsule = if obj.hasattr(attr_name)? {
+        obj.getattr(attr_name)?.call0()?
+    } else {
+        obj
+    };
+
+    let capsule = capsule.cast::<PyCapsule>()?;
+
+    let codec = unsafe { capsule.reference::<FFI_LogicalExtensionCodec>() };
+
+    Ok(codec.clone())
+}
+
 #[pyclass(
-    from_py_object,
     name = "ReproProvider",
     module = "py_repro_provider",
     subclass

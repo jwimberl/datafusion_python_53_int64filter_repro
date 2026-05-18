@@ -7,6 +7,6 @@ edition = "2021"
 [dependencies]
 tokio = { version = "1.44.2", features = ["rt-multi-thread", "signal"] }
 async-trait = "0.1.73"
-datafusion = "53.0.0"
-object_store = { version = "0.13.1", features = ["fs"] }
+datafusion = "52.5.0"
+object_store = { version = "0.12.4", features = ["fs"] }
 num-traits = "0.2.19"

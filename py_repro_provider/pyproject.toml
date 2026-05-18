@@ -12,6 +12,6 @@ classifiers = [
 ]
 dynamic = ["version"]
 dependencies = [
-    "datafusion==53.0.0",
+    "datafusion==52.0.0",
     "pandas>=2.0.3",
 ]
