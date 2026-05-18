@@ -1,0 +1,15 @@
+[package]
+name = "py_repro_provider"
+version = "0.2.0"
+edition = "2021"
+
+[lib]
+name = "py_repro_provider"
+crate-type = ["cdylib"]
+
+[dependencies]
+repro_provider = { path = "../repro_provider" }
+datafusion-common = "53.0.0"
+datafusion-ffi = "53.0.0"
+datafusion-python-util = "53.0.0"
+pyo3 = { version = "0.28", features = ["extension-module"] }
